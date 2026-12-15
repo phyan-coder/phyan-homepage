@@ -1,87 +1,310 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090710">
-<title>PHYAN | New Tab</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>PHYAN | Your Space</title>
+
 <style>
-:root{color-scheme:dark;--purple:#a855f7;--pink:#ec4899;--ink:#090710}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif}
-body{min-height:100vh;color:#f8f5ff;background:
- radial-gradient(ellipse at 15% 15%,#4c1d9566,transparent 32%),
- radial-gradient(ellipse at 85% 75%,#7e22ce44,transparent 30%),
- radial-gradient(ellipse at 50% 110%,#312e8166,transparent 45%),
- linear-gradient(135deg,#08070d,#100b1b 55%,#08070d);overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none}
-body:before{opacity:.18;background-image:radial-gradient(#fff 0.6px,transparent .6px);background-size:22px 22px;mask-image:linear-gradient(transparent,#000)}
-body:after{background:linear-gradient(90deg,transparent 49.8%,#ffffff08 50%,transparent 50.2%);opacity:.4}
-main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 22px 34px}
-.top{width:min(1100px,100%);display:flex;justify-content:space-between;align-items:center;color:#c9bfd8;font-size:13px}
-.brandmark{font-weight:800;letter-spacing:3px;color:#eee7ff}
-.pill{border:1px solid #ffffff1c;background:#ffffff0a;padding:9px 13px;border-radius:99px}
-.hero{width:min(900px,100%);text-align:center;margin:auto 0}
-.kicker{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:#c4a3f5;margin-bottom:13px}
-h1{font-size:clamp(64px,13vw,132px);line-height:.95;letter-spacing:-5px;margin:0;font-weight:950;color:#fff;text-shadow:0 0 12px #a855f766,0 0 38px #9333ea66}
-h1 span{background:linear-gradient(110deg,#fff 12%,#d8b4fe 48%,#a855f7 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.underline{width:145px;height:4px;margin:19px auto 28px;border-radius:9px;background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);box-shadow:0 0 20px #a855f7}
-.greeting{color:#d8cce8;font-size:16px;margin:0 0 30px}
-.search-wrap{width:min(720px,100%);margin:0 auto}
-form{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ffffff88;border-radius:18px;padding:7px 8px 7px 18px;box-shadow:0 14px 55px #0008,0 0 0 5px #a855f71a}
-.search-icon{color:#6b21a8;font-size:22px}
-input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#17121e;font-size:16px;padding:13px 4px}
-input::placeholder{color:#77717f}
-button{border:0;border-radius:13px;padding:13px 20px;background:linear-gradient(120deg,#7e22ce,#a855f7);color:white;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(1.12)}
-.shortcuts{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:30px auto 0}
-.shortcut{width:92px;display:flex;flex-direction:column;align-items:center;gap:9px;color:#e9e0f5;text-decoration:none;font-size:13px}
-.shortcut .bubble{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:#ffffff0c;border:1px solid #ffffff20;font-size:22px;box-shadow:inset 0 1px #ffffff12;transition:.18s}
-.shortcut:hover .bubble{transform:translateY(-4px);border-color:#c084fc;box-shadow:0 8px 28px #9333ea44}
-.bottom{width:min(1100px,100%);display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a99bb9;font-size:12px;margin-top:auto;padding-top:38px}
-.bottom strong{color:#d9b8ff;font-weight:600}
-@media(max-width:560px){main{padding:20px 16px}.top{font-size:11px}h1{letter-spacing:-3px}.bottom{flex-direction:column;text-align:center}.shortcut{width:76px}.shortcut .bubble{width:48px;height:48px}}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 15%, #59218b55, transparent 38%),
+    radial-gradient(circle at 85% 85%, #9225a933, transparent 40%),
+    #090711;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+  font-size: clamp(55px, 10vw, 88px);
+  font-weight: 900;
+  letter-spacing: 10px;
+  background: linear-gradient(90deg, #fff, #c58aff, #8b45ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 35px #a64dff30;
+}
+
+.tagline {
+  color: #a99ab9;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.clock {
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-top: 43px;
+}
+
+.date {
+  color: #a99ab9;
+  font-size: 14px;
+  margin-top: 9px;
+}
+
+.greeting {
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 38px;
+}
+
+.subtitle {
+  color: #a99ab9;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.search {
+  max-width: 570px;
+  margin: 32px auto 42px;
+  display: flex;
+  background: #ffffff0c;
+  border: 1px solid #a65aff66;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #922bff16;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 15px;
+}
+
+.search input::placeholder {
+  color: #aaa0bd;
+}
+
+.search button {
+  background: #913fff;
+  color: white;
+  border: none;
+  padding: 0 23px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.section-title {
+  color: #bba3d9;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.shortcut {
+  min-height: 125px;
+  text-decoration: none;
+  color: white;
+  background: #ffffff09;
+  border: 1px solid #ffffff1b;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  transition: .3s ease;
+}
+
+.shortcut:hover {
+  transform: translateY(-8px);
+  background: #a04bff20;
+  border-color: #b56cff;
+  box-shadow: 0 10px 30px #922bff30;
+}
+
+.app-logo {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+  transition: .3s ease;
+}
+
+.shortcut:hover .app-logo {
+  transform: scale(1.12);
+}
+
+.app-name {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: .4px;
+}
+
+.footer {
+  color: #766687;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 55px;
+}
+
+@media(max-width: 650px) {
+  .shortcuts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .shortcut:last-child {
+    grid-column: span 2;
+  }
+
+  .clock {
+    font-size: 37px;
+  }
+}
+
+@media(max-width: 350px) {
+  .search button {
+    padding: 0 12px;
+  }
+}
 </style>
 </head>
+
 <body>
-<main>
-  <header class="top">
-    <div class="brandmark">P H Y A N</div>
-    <div class="pill" id="date">Your new tab</div>
-  </header>
-  <section class="hero">
-    <div class="kicker">Your space · Your pace</div>
-    <h1><span>PHYAN</span></h1>
-    <div class="underline"></div>
-    <p class="greeting" id="greeting">Dream bigger. Work harder. Stay legendary.</p>
-    <div class="search-wrap">
-      <form action="https://www.google.com/search" method="GET">
-        <span class="search-icon">⌕</span>
-        <input name="q" type="search" placeholder="Search Google or enter a question..." aria-label="Search Google" autofocus>
-        <button type="submit">Search</button>
-      </form>
-    </div>
-    <nav class="shortcuts" aria-label="Quick links">
-      <a class="shortcut" href="https://www.youtube.com"><span class="bubble">▶</span><span>YouTube</span></a>
-      <a class="shortcut" href="https://web.whatsapp.com"><span class="bubble">◉</span><span>WhatsApp</span></a>
-      <a class="shortcut" href="https://drive.google.com"><span class="bubble">◇</span><span>Drive</span></a>
-      <a class="shortcut" href="https://mail.google.com"><span class="bubble">✉</span><span>Gmail</span></a>
-      <a class="shortcut" href="https://www.google.com/maps"><span class="bubble">⌖</span><span>Maps</span></a>
-    </nav>
-  </section>
-  <footer class="bottom">
-    <span><strong>DREAM BIGGER</strong> · WORK HARDER</span>
-    <span id="clock">Stay legendary.</span>
-    <span>Made for PHYAN ✦</span>
-  </footer>
+<main class="container">
+
+  <div class="logo">PHYAN</div>
+  <div class="tagline">YOUR WORLD. YOUR RULES.</div>
+
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="date" id="date"></div>
+
+  <div class="greeting" id="greeting">
+    Welcome back, legend.
+  </div>
+
+  <div class="subtitle">
+    New tab. New energy. What's the move today?
+  </div>
+
+  <form class="search"
+        action="https://www.google.com/search"
+        method="GET">
+    <input type="text" name="q"
+           placeholder="Search anything..."
+           autocomplete="off">
+    <button type="submit">SEARCH ↗</button>
+  </form>
+
+  <div class="section-title">YOUR DIGITAL WORLD</div>
+
+  <nav class="shortcuts">
+
+    <a class="shortcut" href="https://www.youtube.com"
+       target="_blank" rel="noopener noreferrer">
+      <img class="app-logo"
+           src="https://cdn.simpleicons.org/youtube/FF0033"
+           alt="YouTube logo">
+      <span class="app-name">YouTube</span>
+    </a>
+
+    <a class="shortcut" href="https://www.instagram.com"
+       target="_blank" rel="noopener noreferrer">
+      <img class="app-logo"
+           src="https://cdn.simpleicons.org/instagram/E4405F"
+           alt="Instagram logo">
+      <span class="app-name">Instagram</span>
+    </a>
+
+    <a class="shortcut" href="https://web.whatsapp.com"
+       target="_blank" rel="noopener noreferrer">
+      <img class="app-logo"
+           src="https://cdn.simpleicons.org/whatsapp/25D366"
+           alt="WhatsApp logo">
+      <span class="app-name">WhatsApp</span>
+    </a>
+
+    <a class="shortcut" href="https://chatgpt.com"
+       target="_blank" rel="noopener noreferrer">
+      <img class="app-logo"
+           src="https://cdn.simpleicons.org/openai/FFFFFF"
+           alt="OpenAI logo">
+      <span class="app-name">ChatGPT</span>
+    </a>
+
+    <a class="shortcut" href="https://open.spotify.com"
+       target="_blank" rel="noopener noreferrer">
+      <img class="app-logo"
+           src="https://cdn.simpleicons.org/spotify/1DB954"
+           alt="Spotify logo">
+      <span class="app-name">Spotify</span>
+    </a>
+
+  </nav>
+
+  <div class="footer">
+    BUILT DIFFERENT · POWERED BY PHYAN © 2026
+  </div>
+
 </main>
+
 <script>
-const now=new Date();
-document.getElementById('date').textContent=now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-const hour=now.getHours();
-document.getElementById('greeting').textContent=(hour<12?'Good morning':hour<18?'Good afternoon':'Good evening')+', PHYAN. Dream bigger. Work harder.';
-function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})+' · Stay legendary.'}
-tick();setInterval(tick,30000);
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-GB");
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+  const hour = now.getHours();
+  let greeting = "Welcome back, legend.";
+
+  if (hour < 12) greeting = "Morning, PHYAN.";
+  else if (hour < 17) greeting = "What's good, PHYAN?";
+  else greeting = "Evening, PHYAN.";
+
+  document.getElementById("greeting").textContent = greeting;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
 </script>
+
 </body>
 </html>
