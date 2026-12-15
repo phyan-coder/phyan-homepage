@@ -16,82 +16,103 @@
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 15% 15%, #59218b55, transparent 38%),
-    radial-gradient(circle at 85% 85%, #9225a933, transparent 40%),
-    #090711;
-  color: white;
   font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  color: white;
+  background:
+    radial-gradient(ellipse at 15% 15%, #59218b55, transparent 40%),
+    radial-gradient(ellipse at 85% 85%, #9225a933, transparent 40%),
+    #090711;
   padding: 25px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 75px;
+}
+
+.time-panel {
+  text-align: right;
+  background: #ffffff09;
+  border: 1px solid #a65aff44;
+  border-radius: 15px;
+  padding: 10px 16px;
+  min-width: 145px;
+  height: fit-content;
+  box-shadow: 0 0 20px #922bff15;
+}
+
+.clock {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.date {
+  font-size: 10px;
+  color: #bba3d9;
+  margin-top: 5px;
 }
 
 .container {
   width: 100%;
-  max-width: 850px;
+  max-width: 900px;
+  margin: 0 auto;
   text-align: center;
   animation: appear 1s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .logo {
-  font-size: clamp(55px, 10vw, 88px);
+  font-size: clamp(75px, 13vw, 125px);
   font-weight: 900;
-  letter-spacing: 10px;
-  background: linear-gradient(90deg, #fff, #c58aff, #8b45ff);
+  letter-spacing: 12px;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #fff, #c58aff, #914aff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 0 0 35px #a64dff30;
+  filter: drop-shadow(0 0 22px #a64dff44);
 }
 
 .tagline {
-  color: #a99ab9;
-  letter-spacing: 5px;
+  color: #bba3d9;
+  letter-spacing: 6px;
   font-size: 11px;
-  margin-top: 8px;
-}
-
-.clock {
-  font-size: 48px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-top: 43px;
-}
-
-.date {
-  color: #a99ab9;
-  font-size: 14px;
-  margin-top: 9px;
+  margin-top: 10px;
 }
 
 .greeting {
-  font-size: 25px;
+  font-size: 27px;
   font-weight: bold;
   margin-top: 38px;
 }
 
 .subtitle {
-  color: #a99ab9;
+  color: #aaa0bd;
   font-size: 14px;
   margin-top: 10px;
 }
 
 .search {
-  max-width: 570px;
-  margin: 32px auto 42px;
+  max-width: 590px;
+  margin: 32px auto 40px;
   display: flex;
   background: #ffffff0c;
   border: 1px solid #a65aff66;
   border-radius: 17px;
   overflow: hidden;
-  box-shadow: 0 0 25px #922bff16;
+  box-shadow: 0 0 25px #922bff18;
 }
 
 .search input {
@@ -121,8 +142,8 @@ body {
 .section-title {
   color: #bba3d9;
   font-size: 11px;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
 }
 
 .shortcuts {
@@ -132,7 +153,7 @@ body {
 }
 
 .shortcut {
-  min-height: 125px;
+  min-height: 135px;
   text-decoration: none;
   color: white;
   background: #ffffff09;
@@ -150,12 +171,12 @@ body {
   transform: translateY(-8px);
   background: #a04bff20;
   border-color: #b56cff;
-  box-shadow: 0 10px 30px #922bff30;
+  box-shadow: 0 10px 30px #922bff35;
 }
 
 .app-logo {
-  width: 43px;
-  height: 43px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
   transition: .3s ease;
 }
@@ -164,10 +185,14 @@ body {
   transform: scale(1.12);
 }
 
+/* ChatGPT logo: make the SVG white */
+.chatgpt-logo {
+  filter: brightness(0) invert(1);
+}
+
 .app-name {
   font-size: 13px;
   font-weight: bold;
-  letter-spacing: .4px;
 }
 
 .footer {
@@ -178,6 +203,14 @@ body {
 }
 
 @media(max-width: 650px) {
+  body {
+    padding: 15px;
+  }
+
+  .container {
+    padding-top: 25px;
+  }
+
   .shortcuts {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -186,8 +219,12 @@ body {
     grid-column: span 2;
   }
 
-  .clock {
-    font-size: 37px;
+  .logo {
+    letter-spacing: 7px;
+  }
+
+  .greeting {
+    font-size: 23px;
   }
 }
 
@@ -200,16 +237,21 @@ body {
 </head>
 
 <body>
+
+<header class="topbar">
+  <div class="time-panel">
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date"></div>
+  </div>
+</header>
+
 <main class="container">
 
   <div class="logo">PHYAN</div>
   <div class="tagline">YOUR WORLD. YOUR RULES.</div>
 
-  <div class="clock" id="clock">00:00:00</div>
-  <div class="date" id="date"></div>
-
   <div class="greeting" id="greeting">
-    Welcome back, legend.
+    Welcome back, PHYAN.
   </div>
 
   <div class="subtitle">
@@ -219,7 +261,8 @@ body {
   <form class="search"
         action="https://www.google.com/search"
         method="GET">
-    <input type="text" name="q"
+    <input type="text"
+           name="q"
            placeholder="Search anything..."
            autocomplete="off">
     <button type="submit">SEARCH ↗</button>
@@ -229,7 +272,8 @@ body {
 
   <nav class="shortcuts">
 
-    <a class="shortcut" href="https://www.youtube.com"
+    <a class="shortcut"
+       href="https://www.youtube.com"
        target="_blank" rel="noopener noreferrer">
       <img class="app-logo"
            src="https://cdn.simpleicons.org/youtube/FF0033"
@@ -237,7 +281,8 @@ body {
       <span class="app-name">YouTube</span>
     </a>
 
-    <a class="shortcut" href="https://www.instagram.com"
+    <a class="shortcut"
+       href="https://www.instagram.com"
        target="_blank" rel="noopener noreferrer">
       <img class="app-logo"
            src="https://cdn.simpleicons.org/instagram/E4405F"
@@ -245,7 +290,8 @@ body {
       <span class="app-name">Instagram</span>
     </a>
 
-    <a class="shortcut" href="https://web.whatsapp.com"
+    <a class="shortcut"
+       href="https://web.whatsapp.com"
        target="_blank" rel="noopener noreferrer">
       <img class="app-logo"
            src="https://cdn.simpleicons.org/whatsapp/25D366"
@@ -253,15 +299,17 @@ body {
       <span class="app-name">WhatsApp</span>
     </a>
 
-    <a class="shortcut" href="https://chatgpt.com"
+    <a class="shortcut"
+       href="https://chatgpt.com"
        target="_blank" rel="noopener noreferrer">
-      <img class="app-logo"
-           src="https://cdn.simpleicons.org/openai/FFFFFF"
-           alt="OpenAI logo">
+      <img class="app-logo chatgpt-logo"
+           src="https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/openai.svg"
+           alt="OpenAI ChatGPT logo">
       <span class="app-name">ChatGPT</span>
     </a>
 
-    <a class="shortcut" href="https://open.spotify.com"
+    <a class="shortcut"
+       href="https://open.spotify.com"
        target="_blank" rel="noopener noreferrer">
       <img class="app-logo"
            src="https://cdn.simpleicons.org/spotify/1DB954"
@@ -282,18 +330,28 @@ function updateClock() {
   const now = new Date();
 
   document.getElementById("clock").textContent =
-    now.toLocaleTimeString("en-GB");
+    now.toLocaleTimeString("en-GB", {
+      timeZone: "Africa/Nairobi"
+    });
 
   document.getElementById("date").textContent =
     now.toLocaleDateString("en-GB", {
-      weekday: "long",
+      timeZone: "Africa/Nairobi",
+      weekday: "short",
       day: "numeric",
-      month: "long",
+      month: "short",
       year: "numeric"
     });
 
-  const hour = now.getHours();
-  let greeting = "Welcome back, legend.";
+  const hour = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Nairobi",
+      hour: "2-digit",
+      hourCycle: "h23"
+    }).format(now)
+  );
+
+  let greeting;
 
   if (hour < 12) greeting = "Morning, PHYAN.";
   else if (hour < 17) greeting = "What's good, PHYAN?";
